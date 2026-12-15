@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Confirm delete{% endblock %}
+{% block content %}
+<section class="empty-state">
+    <h1>Confirm deletion</h1>
+    <p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+    <form method="post">{% csrf_token %}<button class="button danger-button" type="submit">Delete</button><a class="button secondary" href="javascript:history.back()">Cancel</a></form>
+</section>
+{% endblock %}

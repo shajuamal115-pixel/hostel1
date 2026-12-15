@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}HostelHub - Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Campus accommodation</p>
+        <h1>Comfortable living,<br><span>simple management.</span></h1>
+        <p>Manage hostels, rooms, student allocations and maintenance complaints from one place.</p>
+        {% if user.is_authenticated %}
+            <a class="button" href="{% url 'dashboard' %}">Open Dashboard</a>
+        {% else %}
+            <a class="button" href="{% url 'register' %}">Get Started</a>
+            <a class="button secondary" href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="building">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="tree tree-left"></div>
+        <div class="tree tree-right"></div>
+    </div>
+</section>
+<section class="stats">
+    <article><strong>{{ hostel_count }}</strong><span>Hostels</span></article>
+    <article><strong>{{ room_count }}</strong><span>Available Rooms</span></article>
+    <article><strong>{{ student_count }}</strong><span>Active Allocations</span></article>
+    <article><strong>{{ open_complaints }}</strong><span>Open Complaints</span></article>
+</section>
+{% endblock %}

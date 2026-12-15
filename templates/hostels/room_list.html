@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Rooms{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Accommodation</p><h1>Rooms</h1></div>
+    {% if is_admin or is_hostel_manager %}<a class="button" href="{% url 'room_add' %}">+ Add Room</a>{% endif %}
+</div>
+<form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search room or hostel">
+    <select name="hostel"><option value="">All hostels</option>{% for hostel in hostels %}<option value="{{ hostel.pk }}" {% if request.GET.hostel == hostel.pk|stringformat:'s' %}selected{% endif %}>{{ hostel.name }}</option>{% endfor %}</select>
+    <select name="gender"><option value="">All genders</option><option value="MALE" {% if gender == 'MALE' %}selected{% endif %}>Male</option><option value="FEMALE" {% if gender == 'FEMALE' %}selected{% endif %}>Female</option><option value="MIXED" {% if gender == 'MIXED' %}selected{% endif %}>Mixed</option></select>
+    <button class="button" type="submit">Filter</button>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>Room</th><th>Hostel</th><th>Gender</th><th>Capacity</th><th>Monthly Rent</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>{% for room in rooms %}
+<tr><td>{% if room.image_url %}<img class="room-thumb" src="{{ room.image_url }}" alt="Room {{ room.room_number }}">{% else %}<img class="room-thumb" src="{% static 'images/room-1.jpg' %}" alt="Room {{ room.room_number }}">{% endif %}</td><td>{{ room.hostel.name }} / {{ room.room_number }}</td><td>{{ room.get_gender_display }}</td><td>{{ room.available_slots }} / {{ room.capacity }}</td><td>₹{{ room.monthly_rent }}</td><td><span class="badge">{{ room.is_active|yesno:"Active,Inactive" }}</span></td>
+<td>{% if is_admin or room.hostel.manager_id == user.pk and is_hostel_manager %}<a href="{% url 'room_edit' room.pk %}">Edit</a> · <a class="danger" href="{% url 'room_delete' room.pk %}">Delete</a>{% elif is_student %}{% if room.is_active %}<a class="book-link" href="{% url 'room_book' room.pk %}">Book Room</a>{% else %}-{% endif %}{% else %}-{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">No rooms found.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

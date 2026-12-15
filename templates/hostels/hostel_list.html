@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Hostels{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Properties</p><h1>Hostels</h1></div>
+    {% if is_admin %}<a class="button" href="{% url 'hostel_add' %}">+ Add Hostel</a>{% endif %}
+</div>
+<form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search hostel name or address">
+    <button class="button" type="submit">Search</button>
+</form>
+<div class="hostel-cards">
+    {% for hostel in hostels %}
+    <article class="hostel-card">
+        {% if hostel.image_url %}
+            <img src="{{ hostel.image_url }}" alt="{{ hostel.name }}">
+        {% else %}
+            <img src="{% static 'images/hostel-1.jpg' %}" alt="{{ hostel.name }}">
+        {% endif %}
+        <div class="hostel-card-body">
+            <h2>{{ hostel.name }}</h2>
+            <p>{{ hostel.address }}</p>
+            <div class="hostel-meta"><span><b>{{ hostel.room_total }}</b> Rooms</span><span>{{ hostel.warden_name }}</span></div>
+            {% if is_admin or hostel.manager_id == user.pk %}
+                <div class="card-actions"><a href="{% url 'hostel_edit' hostel.pk %}">Edit</a><a class="danger" href="{% url 'hostel_delete' hostel.pk %}">Delete</a></div>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}<p>No hostels found.</p>{% endfor %}
+</div>
+{% endblock %}

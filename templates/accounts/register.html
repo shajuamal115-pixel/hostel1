@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>Create account</h1>
+    <p>Students can book rooms. Hostel managers can manage their hostel, rooms and allocations.</p>
+    <form method="post">
+        {% csrf_token %}
+        <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+        {{ form.as_p }}
+        <button class="button" type="submit">Register</button>
+    </form>
+    <p class="auth-link">Already registered? <a href="{% url 'login' %}">Login</a></p>
+</section>
+<script>
+    const accountType = document.getElementById('id_account_type');
+    const hostelFields = ['hostel_name', 'hostel_address', 'warden_name', 'hostel_phone']
+        .map((name) => {
+            const field = document.getElementById(`id_${name}`);
+            return { input: field, wrapper: field.closest('p') };
+        });
+    function updateRegistrationFields() {
+        const showHostelFields = accountType.value === 'HOSTEL';
+        hostelFields.forEach(({ input, wrapper }) => {
+            wrapper.hidden = !showHostelFields;
+            wrapper.classList.toggle('required', showHostelFields);
+            input.required = showHostelFields;
+        });
+    }
+    accountType.addEventListener('change', updateRegistrationFields);
+    updateRegistrationFields();
+</script>
+{% endblock %}

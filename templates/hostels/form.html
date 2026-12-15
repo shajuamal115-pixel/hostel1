@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+        {{ form.as_p }}
+        <button class="button" type="submit">Save</button>
+        <a class="button secondary" href="javascript:history.back()">Cancel</a>
+    </form>
+</section>
+{% endblock %}

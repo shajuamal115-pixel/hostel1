@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div>
+    {% if is_admin %}<a class="button" href="{% url 'hostel_add' %}">+ Add Hostel</a>{% elif is_hostel_manager %}<a class="button" href="{% url 'room_add' %}">+ Add Room</a>{% endif %}
+</div>
+<section class="dashboard-grid">
+    {% if is_hostel_manager %}<article class="stat-card"><span>Pending Requests</span><strong>{{ pending_allocations }}</strong><a href="{% url 'allocation_list' %}?status=PENDING">Review requests</a></article>{% endif %}
+    <article class="stat-card"><span>Hostels</span><strong>{{ hostels }}</strong><a href="{% url 'hostel_list' %}">View hostels</a></article>
+    <article class="stat-card"><span>Rooms</span><strong>{{ rooms }}</strong><a href="{% url 'room_list' %}">View rooms</a></article>
+    <article class="stat-card"><span>Active Allocations</span><strong>{{ active_allocations }}</strong><a href="{% url 'allocation_list' %}">View allocations</a></article>
+    <article class="stat-card"><span>Open Complaints</span><strong>{{ open_complaints }}</strong><a href="{% url 'complaint_list' %}">View complaints</a></article>
+</section>
+{% endblock %}

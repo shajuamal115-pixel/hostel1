@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Complaints{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Maintenance</p><h1>Complaints</h1></div><a class="button" href="{% url 'complaint_add' %}">+ Submit Complaint</a></div>
+<form class="search-bar" method="get"><select name="status"><option value="">All statuses</option><option value="OPEN" {% if status == 'OPEN' %}selected{% endif %}>Open</option><option value="IN_PROGRESS" {% if status == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option><option value="RESOLVED" {% if status == 'RESOLVED' %}selected{% endif %}>Resolved</option></select><button class="button">Filter</button></form>
+<div class="cards">{% for complaint in complaints %}
+<article class="card"><div class="card-head"><strong>{{ complaint.get_category_display }}</strong><span class="badge">{{ complaint.get_status_display }}</span></div><p>{{ complaint.description }}</p><small>{{ complaint.room }} · {{ complaint.created_at|date:"M d, Y" }}</small>{% if complaint.student == user or user.is_superuser or user.profile.role == 'ADMIN' %}<a href="{% url 'complaint_edit' complaint.pk %}">Update</a>{% endif %}</article>
+{% empty %}<p>No complaints found.</p>{% endfor %}</div>
+{% endblock %}

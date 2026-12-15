@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><p class="eyebrow">Administration</p><h1>Admin Dashboard</h1></div>
+    <a class="button" href="{% url 'hostel_add' %}">+ Add Hostel</a>
+</div>
+<section class="dashboard-grid">
+    <article class="stat-card">
+        <span>Registered Users</span>
+        <strong>{{ registered_users }}</strong>
+        <a href="{% url 'admin_user_list' %}">View all users</a>
+    </article>
+    <article class="stat-card">
+        <span>Hostels</span>
+        <strong>{{ hostels }}</strong>
+        <a href="{% url 'hostel_list' %}">View hostels</a>
+    </article>
+    <article class="stat-card">
+        <span>Rooms</span>
+        <strong>{{ rooms }}</strong>
+        <a href="{% url 'room_list' %}">View rooms</a>
+    </article>
+    <article class="stat-card">
+        <span>Pending Bookings</span>
+        <strong>{{ pending_allocations }}</strong>
+        <a href="{% url 'allocation_list' %}">View allocations</a>
+    </article>
+    <article class="stat-card">
+        <span>Open Complaints</span>
+        <strong>{{ open_complaints }}</strong>
+        <a href="{% url 'complaint_list' %}">View all complaints</a>
+    </article>
+</section>
+{% endblock %}

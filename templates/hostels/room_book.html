@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Book Room{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Room booking</p>
+    <h1>Book {{ room.room_number }}</h1>
+    <p><strong>{{ room.hostel.name }}</strong><br>{{ room.get_gender_display }} room · {{ room.capacity }} beds · ₹{{ room.monthly_rent }}/month</p>
+    <p>{{ room.available_slots }} bed{{ room.available_slots|pluralize }} currently available.</p>
+    <form method="post">
+        {% csrf_token %}
+        <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+        {{ form.as_p }}
+        <button class="button" type="submit">Submit Booking</button>
+        <a class="button secondary" href="{% url 'room_list' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}
